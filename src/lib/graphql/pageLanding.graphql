@@ -1,0 +1,91 @@
+fragment ImageFields on Asset {
+  __typename
+  sys {
+    id
+  }
+  title
+  description
+  width
+  height
+  url
+  contentType
+}
+
+fragment ProductFields on Product {
+  __typename
+  sys {
+    id
+  }
+  title
+  internalName
+  subTitle
+  price
+  isSellable
+  coverImage {
+    ...ImageFields
+  }
+}
+
+fragment PageLandingFields on PageLanding {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  
+  # About section
+  aboutQuoteText {
+    json
+  }
+  aboutQuoteSource
+  aboutDescription {
+    json
+  }
+  aboutImage {
+    ...ImageFields
+  }
+  aboutImageCaption
+  
+  # Products section
+  productsTitle
+  productsDescription {
+    json
+  }
+  productsCategory
+  productsArtifactCollection(limit: 10) {
+    items {
+      ...ProductFields
+    }
+  }
+  productsPlantCollection(limit: 10) {
+    items {
+      ...ProductFields
+    }
+  }
+  
+  # Founder section
+  founderName
+  founderTitle
+  founderBio {
+    json
+  }
+  founderPicture {
+    ...ImageFields
+  }
+  
+  # Footer section
+  footerAddress
+  footerEmail
+  footerPhone
+  footerBusinessHours
+  footerBrandDescription
+}
+
+query pageLanding($locale: String, $preview: Boolean) {
+  pageLandingCollection(limit: 1, locale: $locale, preview: $preview) {
+    items {
+      ...PageLandingFields
+    }
+  }
+}
+

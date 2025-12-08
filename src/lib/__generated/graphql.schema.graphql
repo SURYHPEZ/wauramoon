@@ -1,0 +1,1001 @@
+directive @contentSourceMaps on QUERY
+
+directive @timeline(where: TimelineFilterInput!) on QUERY
+
+"""Represents a binary file in a space. An asset can be any file type."""
+type Asset {
+  contentType(locale: String, useFallbackLocale: Boolean): String
+  contentfulMetadata: ContentfulMetadata!
+  description(locale: String, useFallbackLocale: Boolean): String
+  fileName(locale: String, useFallbackLocale: Boolean): String
+  height(locale: String, useFallbackLocale: Boolean): Int
+  linkedFrom(allowedLocales: [String]): AssetLinkingCollections
+  size(locale: String, useFallbackLocale: Boolean): Int
+  sys: Sys!
+  title(locale: String, useFallbackLocale: Boolean): String
+  url(locale: String, transform: ImageTransformOptions, useFallbackLocale: Boolean): String
+  width(locale: String, useFallbackLocale: Boolean): Int
+}
+
+type AssetCollection {
+  items: [Asset]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+input AssetFilter {
+  AND: [AssetFilter]
+  OR: [AssetFilter]
+  contentType: String
+  contentType_contains: String
+  contentType_exists: Boolean
+  contentType_in: [String]
+  contentType_not: String
+  contentType_not_contains: String
+  contentType_not_in: [String]
+  contentfulMetadata: ContentfulMetadataFilter
+  description: String
+  description_contains: String
+  description_exists: Boolean
+  description_in: [String]
+  description_not: String
+  description_not_contains: String
+  description_not_in: [String]
+  fileName: String
+  fileName_contains: String
+  fileName_exists: Boolean
+  fileName_in: [String]
+  fileName_not: String
+  fileName_not_contains: String
+  fileName_not_in: [String]
+  height: Int
+  height_exists: Boolean
+  height_gt: Int
+  height_gte: Int
+  height_in: [Int]
+  height_lt: Int
+  height_lte: Int
+  height_not: Int
+  height_not_in: [Int]
+  size: Int
+  size_exists: Boolean
+  size_gt: Int
+  size_gte: Int
+  size_in: [Int]
+  size_lt: Int
+  size_lte: Int
+  size_not: Int
+  size_not_in: [Int]
+  sys: SysFilter
+  title: String
+  title_contains: String
+  title_exists: Boolean
+  title_in: [String]
+  title_not: String
+  title_not_contains: String
+  title_not_in: [String]
+  url: String
+  url_contains: String
+  url_exists: Boolean
+  url_in: [String]
+  url_not: String
+  url_not_contains: String
+  url_not_in: [String]
+  width: Int
+  width_exists: Boolean
+  width_gt: Int
+  width_gte: Int
+  width_in: [Int]
+  width_lt: Int
+  width_lte: Int
+  width_not: Int
+  width_not_in: [Int]
+}
+
+type AssetLinkingCollections {
+  entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
+  pageLandingCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): PageLandingCollection
+  productCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): ProductCollection
+}
+
+enum AssetOrder {
+  contentType_ASC
+  contentType_DESC
+  fileName_ASC
+  fileName_DESC
+  height_ASC
+  height_DESC
+  size_ASC
+  size_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  url_ASC
+  url_DESC
+  width_ASC
+  width_DESC
+}
+
+type ContentfulMetadata {
+  concepts: [TaxonomyConcept]!
+  tags: [ContentfulTag]!
+}
+
+input ContentfulMetadataConceptsDescendantsFilter {
+  id_contains_all: [String]
+  id_contains_none: [String]
+  id_contains_some: [String]
+}
+
+input ContentfulMetadataConceptsFilter {
+  descendants: ContentfulMetadataConceptsDescendantsFilter
+  id_contains_all: [String]
+  id_contains_none: [String]
+  id_contains_some: [String]
+}
+
+input ContentfulMetadataFilter {
+  concepts: ContentfulMetadataConceptsFilter
+  concepts_exists: Boolean
+  tags: ContentfulMetadataTagsFilter
+  tags_exists: Boolean
+}
+
+input ContentfulMetadataTagsFilter {
+  id_contains_all: [String]
+  id_contains_none: [String]
+  id_contains_some: [String]
+}
+
+"""
+Represents a tag entity for finding and organizing content easily.
+      Find out more here: https://www.contentful.com/developers/docs/references/content-delivery-api/#/reference/content-tags
+"""
+type ContentfulTag {
+  id: String
+  name: String
+}
+
+"""
+A date-time string at UTC, such as 2007-12-03T10:15:30Z,
+    compliant with the 'date-time' format outlined in section 5.6 of
+    the RFC 3339 profile of the ISO 8601 standard for representation
+    of dates and times using the Gregorian calendar.
+"""
+scalar DateTime
+
+"""
+The 'Dimension' type represents dimensions as whole numeric values between `1` and `4000`.
+"""
+scalar Dimension
+
+interface Entry {
+  contentfulMetadata: ContentfulMetadata!
+  sys: Sys!
+}
+
+type EntryCollection {
+  items: [Entry]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+input EntryFilter {
+  AND: [EntryFilter]
+  OR: [EntryFilter]
+  contentfulMetadata: ContentfulMetadataFilter
+  sys: SysFilter
+}
+
+enum EntryOrder {
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+}
+
+"""The 'HexColor' type represents color in `rgb:ffffff` string format."""
+scalar HexColor
+
+enum ImageFormat {
+  """AVIF image format."""
+  AVIF
+
+  """JPG image format."""
+  JPG
+
+  """
+  Progressive JPG format stores multiple passes of an image in progressively higher detail.
+          When a progressive image is loading, the viewer will first see a lower quality pixelated version which
+          will gradually improve in detail, until the image is fully downloaded. This is to display an image as
+          early as possible to make the layout look as designed.
+  """
+  JPG_PROGRESSIVE
+
+  """PNG image format"""
+  PNG
+
+  """
+  8-bit PNG images support up to 256 colors and weigh less than the standard 24-bit PNG equivalent.
+          The 8-bit PNG format is mostly used for simple images, such as icons or logos.
+  """
+  PNG8
+
+  """WebP image format."""
+  WEBP
+}
+
+enum ImageResizeFocus {
+  """Focus the resizing on the bottom."""
+  BOTTOM
+
+  """Focus the resizing on the bottom left."""
+  BOTTOM_LEFT
+
+  """Focus the resizing on the bottom right."""
+  BOTTOM_RIGHT
+
+  """Focus the resizing on the center."""
+  CENTER
+
+  """Focus the resizing on the largest face."""
+  FACE
+
+  """Focus the resizing on the area containing all the faces."""
+  FACES
+
+  """Focus the resizing on the left."""
+  LEFT
+
+  """Focus the resizing on the right."""
+  RIGHT
+
+  """Focus the resizing on the top."""
+  TOP
+
+  """Focus the resizing on the top left."""
+  TOP_LEFT
+
+  """Focus the resizing on the top right."""
+  TOP_RIGHT
+}
+
+enum ImageResizeStrategy {
+  """
+  Crops a part of the original image to fit into the specified dimensions.
+  """
+  CROP
+
+  """
+  Resizes the image to the specified dimensions, cropping the image if needed.
+  """
+  FILL
+
+  """Resizes the image to fit into the specified dimensions."""
+  FIT
+
+  """
+  Resizes the image to the specified dimensions, padding the image if needed.
+          Uses desired background color as padding color.
+  """
+  PAD
+
+  """
+  Resizes the image to the specified dimensions, changing the original aspect ratio if needed.
+  """
+  SCALE
+
+  """Creates a thumbnail from the image."""
+  THUMB
+}
+
+input ImageTransformOptions {
+  """
+  Desired background color, used with corner radius or `PAD` resize strategy.
+          Defaults to transparent (for `PNG`, `PNG8` and `WEBP`) or white (for `JPG` and `JPG_PROGRESSIVE`).
+  """
+  backgroundColor: HexColor
+
+  """
+  Desired corner radius in pixels.
+          Results in an image with rounded corners (pass `-1` for a full circle/ellipse).
+          Defaults to `0`. Uses desired background color as padding color,
+          unless the format is `JPG` or `JPG_PROGRESSIVE` and resize strategy is `PAD`, then defaults to white.
+  """
+  cornerRadius: Int
+
+  """Desired image format. Defaults to the original image format."""
+  format: ImageFormat
+
+  """Desired height in pixels. Defaults to the original image height."""
+  height: Dimension
+
+  """
+  Desired quality of the image in percents.
+          Used for `PNG8`, `JPG`, `JPG_PROGRESSIVE` and `WEBP` formats.
+  """
+  quality: Quality
+
+  """Desired resize focus area. Defaults to `CENTER`."""
+  resizeFocus: ImageResizeFocus
+
+  """Desired resize strategy. Defaults to `FIT`."""
+  resizeStrategy: ImageResizeStrategy
+
+  """Desired width in pixels. Defaults to the original image width."""
+  width: Dimension
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
+
+"""
+首页配置 [See type definition](https://app.contentful.com/spaces/qq471uaxrebd/content_types/pageLanding)
+"""
+type PageLanding implements Entry & _Node {
+  _id: ID!
+  aboutDescription(locale: String, useFallbackLocale: Boolean): PageLandingAboutDescription
+  aboutImage(locale: String, preview: Boolean, useFallbackLocale: Boolean): Asset
+  aboutImageCaption(locale: String, useFallbackLocale: Boolean): String
+  aboutQuoteSource(locale: String, useFallbackLocale: Boolean): String
+  aboutQuoteText(locale: String, useFallbackLocale: Boolean): PageLandingAboutQuoteText
+  contentfulMetadata: ContentfulMetadata!
+  footerAddress(locale: String, useFallbackLocale: Boolean): String
+  footerBrandDescription(locale: String, useFallbackLocale: Boolean): String
+  footerBusinessHours(locale: String, useFallbackLocale: Boolean): String
+  footerEmail(locale: String, useFallbackLocale: Boolean): String
+  footerPhone(locale: String, useFallbackLocale: Boolean): String
+  founderBio(locale: String, useFallbackLocale: Boolean): PageLandingFounderBio
+  founderName(locale: String, useFallbackLocale: Boolean): String
+  founderPicture(locale: String, preview: Boolean, useFallbackLocale: Boolean): Asset
+  founderTitle(locale: String, useFallbackLocale: Boolean): String
+  internalName(locale: String, useFallbackLocale: Boolean): String
+  linkedFrom(allowedLocales: [String]): PageLandingLinkingCollections
+  productsArtifactCollection(limit: Int = 100, locale: String, order: [PageLandingProductsArtifactCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: ProductFilter): PageLandingProductsArtifactCollection
+  productsCategory(locale: String, useFallbackLocale: Boolean): [String]
+  productsDescription(locale: String, useFallbackLocale: Boolean): PageLandingProductsDescription
+  productsPlantCollection(limit: Int = 100, locale: String, order: [PageLandingProductsPlantCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: ProductFilter): PageLandingProductsPlantCollection
+  productsTitle(locale: String, useFallbackLocale: Boolean): String
+  sys: Sys!
+}
+
+type PageLandingAboutDescription {
+  json: JSON!
+  links: PageLandingAboutDescriptionLinks!
+}
+
+type PageLandingAboutDescriptionAssets {
+  block: [Asset]!
+  hyperlink: [Asset]!
+}
+
+type PageLandingAboutDescriptionEntries {
+  block: [Entry]!
+  hyperlink: [Entry]!
+  inline: [Entry]!
+}
+
+type PageLandingAboutDescriptionLinks {
+  assets: PageLandingAboutDescriptionAssets!
+  entries: PageLandingAboutDescriptionEntries!
+  resources: PageLandingAboutDescriptionResources!
+}
+
+type PageLandingAboutDescriptionResources {
+  block: [PageLandingAboutDescriptionResourcesBlock!]!
+  hyperlink: [PageLandingAboutDescriptionResourcesHyperlink!]!
+  inline: [PageLandingAboutDescriptionResourcesInline!]!
+}
+
+type PageLandingAboutDescriptionResourcesBlock implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type PageLandingAboutDescriptionResourcesHyperlink implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type PageLandingAboutDescriptionResourcesInline implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type PageLandingAboutQuoteText {
+  json: JSON!
+  links: PageLandingAboutQuoteTextLinks!
+}
+
+type PageLandingAboutQuoteTextAssets {
+  block: [Asset]!
+  hyperlink: [Asset]!
+}
+
+type PageLandingAboutQuoteTextEntries {
+  block: [Entry]!
+  hyperlink: [Entry]!
+  inline: [Entry]!
+}
+
+type PageLandingAboutQuoteTextLinks {
+  assets: PageLandingAboutQuoteTextAssets!
+  entries: PageLandingAboutQuoteTextEntries!
+  resources: PageLandingAboutQuoteTextResources!
+}
+
+type PageLandingAboutQuoteTextResources {
+  block: [PageLandingAboutQuoteTextResourcesBlock!]!
+  hyperlink: [PageLandingAboutQuoteTextResourcesHyperlink!]!
+  inline: [PageLandingAboutQuoteTextResourcesInline!]!
+}
+
+type PageLandingAboutQuoteTextResourcesBlock implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type PageLandingAboutQuoteTextResourcesHyperlink implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type PageLandingAboutQuoteTextResourcesInline implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type PageLandingCollection {
+  items: [PageLanding]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+input PageLandingFilter {
+  AND: [PageLandingFilter]
+  OR: [PageLandingFilter]
+  aboutDescription_contains: String
+  aboutDescription_exists: Boolean
+  aboutDescription_not_contains: String
+  aboutImageCaption: String
+  aboutImageCaption_contains: String
+  aboutImageCaption_exists: Boolean
+  aboutImageCaption_in: [String]
+  aboutImageCaption_not: String
+  aboutImageCaption_not_contains: String
+  aboutImageCaption_not_in: [String]
+  aboutImage_exists: Boolean
+  aboutQuoteSource: String
+  aboutQuoteSource_contains: String
+  aboutQuoteSource_exists: Boolean
+  aboutQuoteSource_in: [String]
+  aboutQuoteSource_not: String
+  aboutQuoteSource_not_contains: String
+  aboutQuoteSource_not_in: [String]
+  aboutQuoteText_contains: String
+  aboutQuoteText_exists: Boolean
+  aboutQuoteText_not_contains: String
+  contentfulMetadata: ContentfulMetadataFilter
+  footerAddress: String
+  footerAddress_contains: String
+  footerAddress_exists: Boolean
+  footerAddress_in: [String]
+  footerAddress_not: String
+  footerAddress_not_contains: String
+  footerAddress_not_in: [String]
+  footerBrandDescription: String
+  footerBrandDescription_contains: String
+  footerBrandDescription_exists: Boolean
+  footerBrandDescription_in: [String]
+  footerBrandDescription_not: String
+  footerBrandDescription_not_contains: String
+  footerBrandDescription_not_in: [String]
+  footerBusinessHours: String
+  footerBusinessHours_contains: String
+  footerBusinessHours_exists: Boolean
+  footerBusinessHours_in: [String]
+  footerBusinessHours_not: String
+  footerBusinessHours_not_contains: String
+  footerBusinessHours_not_in: [String]
+  footerEmail: String
+  footerEmail_contains: String
+  footerEmail_exists: Boolean
+  footerEmail_in: [String]
+  footerEmail_not: String
+  footerEmail_not_contains: String
+  footerEmail_not_in: [String]
+  footerPhone: String
+  footerPhone_contains: String
+  footerPhone_exists: Boolean
+  footerPhone_in: [String]
+  footerPhone_not: String
+  footerPhone_not_contains: String
+  footerPhone_not_in: [String]
+  founderBio_contains: String
+  founderBio_exists: Boolean
+  founderBio_not_contains: String
+  founderName: String
+  founderName_contains: String
+  founderName_exists: Boolean
+  founderName_in: [String]
+  founderName_not: String
+  founderName_not_contains: String
+  founderName_not_in: [String]
+  founderPicture_exists: Boolean
+  founderTitle: String
+  founderTitle_contains: String
+  founderTitle_exists: Boolean
+  founderTitle_in: [String]
+  founderTitle_not: String
+  founderTitle_not_contains: String
+  founderTitle_not_in: [String]
+  internalName: String
+  internalName_contains: String
+  internalName_exists: Boolean
+  internalName_in: [String]
+  internalName_not: String
+  internalName_not_contains: String
+  internalName_not_in: [String]
+  productsArtifact: cfProductNestedFilter
+  productsArtifactCollection_exists: Boolean
+  productsCategory_contains_all: [String]
+  productsCategory_contains_none: [String]
+  productsCategory_contains_some: [String]
+  productsCategory_exists: Boolean
+  productsDescription_contains: String
+  productsDescription_exists: Boolean
+  productsDescription_not_contains: String
+  productsPlant: cfProductNestedFilter
+  productsPlantCollection_exists: Boolean
+  productsTitle: String
+  productsTitle_contains: String
+  productsTitle_exists: Boolean
+  productsTitle_in: [String]
+  productsTitle_not: String
+  productsTitle_not_contains: String
+  productsTitle_not_in: [String]
+  sys: SysFilter
+}
+
+type PageLandingFounderBio {
+  json: JSON!
+  links: PageLandingFounderBioLinks!
+}
+
+type PageLandingFounderBioAssets {
+  block: [Asset]!
+  hyperlink: [Asset]!
+}
+
+type PageLandingFounderBioEntries {
+  block: [Entry]!
+  hyperlink: [Entry]!
+  inline: [Entry]!
+}
+
+type PageLandingFounderBioLinks {
+  assets: PageLandingFounderBioAssets!
+  entries: PageLandingFounderBioEntries!
+  resources: PageLandingFounderBioResources!
+}
+
+type PageLandingFounderBioResources {
+  block: [PageLandingFounderBioResourcesBlock!]!
+  hyperlink: [PageLandingFounderBioResourcesHyperlink!]!
+  inline: [PageLandingFounderBioResourcesInline!]!
+}
+
+type PageLandingFounderBioResourcesBlock implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type PageLandingFounderBioResourcesHyperlink implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type PageLandingFounderBioResourcesInline implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type PageLandingLinkingCollections {
+  entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
+}
+
+enum PageLandingOrder {
+  aboutImageCaption_ASC
+  aboutImageCaption_DESC
+  aboutQuoteSource_ASC
+  aboutQuoteSource_DESC
+  footerAddress_ASC
+  footerAddress_DESC
+  footerBrandDescription_ASC
+  footerBrandDescription_DESC
+  footerBusinessHours_ASC
+  footerBusinessHours_DESC
+  footerEmail_ASC
+  footerEmail_DESC
+  footerPhone_ASC
+  footerPhone_DESC
+  founderName_ASC
+  founderName_DESC
+  founderTitle_ASC
+  founderTitle_DESC
+  internalName_ASC
+  internalName_DESC
+  productsTitle_ASC
+  productsTitle_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+}
+
+type PageLandingProductsArtifactCollection {
+  items: [Product]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+enum PageLandingProductsArtifactCollectionOrder {
+  internalName_ASC
+  internalName_DESC
+  isSellable_ASC
+  isSellable_DESC
+  price_ASC
+  price_DESC
+  subTitle_ASC
+  subTitle_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+type PageLandingProductsDescription {
+  json: JSON!
+  links: PageLandingProductsDescriptionLinks!
+}
+
+type PageLandingProductsDescriptionAssets {
+  block: [Asset]!
+  hyperlink: [Asset]!
+}
+
+type PageLandingProductsDescriptionEntries {
+  block: [Entry]!
+  hyperlink: [Entry]!
+  inline: [Entry]!
+}
+
+type PageLandingProductsDescriptionLinks {
+  assets: PageLandingProductsDescriptionAssets!
+  entries: PageLandingProductsDescriptionEntries!
+  resources: PageLandingProductsDescriptionResources!
+}
+
+type PageLandingProductsDescriptionResources {
+  block: [PageLandingProductsDescriptionResourcesBlock!]!
+  hyperlink: [PageLandingProductsDescriptionResourcesHyperlink!]!
+  inline: [PageLandingProductsDescriptionResourcesInline!]!
+}
+
+type PageLandingProductsDescriptionResourcesBlock implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type PageLandingProductsDescriptionResourcesHyperlink implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type PageLandingProductsDescriptionResourcesInline implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type PageLandingProductsPlantCollection {
+  items: [Product]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+enum PageLandingProductsPlantCollectionOrder {
+  internalName_ASC
+  internalName_DESC
+  isSellable_ASC
+  isSellable_DESC
+  price_ASC
+  price_DESC
+  subTitle_ASC
+  subTitle_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+"""
+商品 [See type definition](https://app.contentful.com/spaces/qq471uaxrebd/content_types/product)
+"""
+type Product implements Entry & _Node {
+  _id: ID!
+  contentfulMetadata: ContentfulMetadata!
+  coverImage(locale: String, preview: Boolean, useFallbackLocale: Boolean): Asset
+  detailImagesCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): AssetCollection
+  internalName(locale: String, useFallbackLocale: Boolean): String
+  isSellable(locale: String, useFallbackLocale: Boolean): Boolean
+  linkedFrom(allowedLocales: [String]): ProductLinkingCollections
+  price(locale: String, useFallbackLocale: Boolean): Float
+  subTitle(locale: String, useFallbackLocale: Boolean): String
+  sys: Sys!
+  title(locale: String, useFallbackLocale: Boolean): String
+}
+
+type ProductCollection {
+  items: [Product]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+input ProductFilter {
+  AND: [ProductFilter]
+  OR: [ProductFilter]
+  contentfulMetadata: ContentfulMetadataFilter
+  coverImage_exists: Boolean
+  detailImagesCollection_exists: Boolean
+  internalName: String
+  internalName_contains: String
+  internalName_exists: Boolean
+  internalName_in: [String]
+  internalName_not: String
+  internalName_not_contains: String
+  internalName_not_in: [String]
+  isSellable: Boolean
+  isSellable_exists: Boolean
+  isSellable_not: Boolean
+  price: Float
+  price_exists: Boolean
+  price_gt: Float
+  price_gte: Float
+  price_in: [Float]
+  price_lt: Float
+  price_lte: Float
+  price_not: Float
+  price_not_in: [Float]
+  subTitle: String
+  subTitle_contains: String
+  subTitle_exists: Boolean
+  subTitle_in: [String]
+  subTitle_not: String
+  subTitle_not_contains: String
+  subTitle_not_in: [String]
+  sys: SysFilter
+  title: String
+  title_contains: String
+  title_exists: Boolean
+  title_in: [String]
+  title_not: String
+  title_not_contains: String
+  title_not_in: [String]
+}
+
+type ProductLinkingCollections {
+  entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
+  pageLandingCollection(limit: Int = 100, locale: String, order: [ProductLinkingCollectionsPageLandingCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): PageLandingCollection
+}
+
+enum ProductLinkingCollectionsPageLandingCollectionOrder {
+  aboutImageCaption_ASC
+  aboutImageCaption_DESC
+  aboutQuoteSource_ASC
+  aboutQuoteSource_DESC
+  footerAddress_ASC
+  footerAddress_DESC
+  footerBrandDescription_ASC
+  footerBrandDescription_DESC
+  footerBusinessHours_ASC
+  footerBusinessHours_DESC
+  footerEmail_ASC
+  footerEmail_DESC
+  footerPhone_ASC
+  footerPhone_DESC
+  founderName_ASC
+  founderName_DESC
+  founderTitle_ASC
+  founderTitle_DESC
+  internalName_ASC
+  internalName_DESC
+  productsTitle_ASC
+  productsTitle_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+}
+
+enum ProductOrder {
+  internalName_ASC
+  internalName_DESC
+  isSellable_ASC
+  isSellable_DESC
+  price_ASC
+  price_DESC
+  subTitle_ASC
+  subTitle_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+"""
+The 'Quality' type represents quality as whole numeric values between `1` and `100`.
+"""
+scalar Quality
+
+type Query {
+  _node(id: ID!, locale: String, preview: Boolean, useFallbackLocale: Boolean): _Node
+  _nodes(ids: [ID!]!, locale: String, preview: Boolean, useFallbackLocale: Boolean): [_Node]!
+  asset(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Asset
+  assetCollection(limit: Int = 100, locale: String, order: [AssetOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: AssetFilter): AssetCollection
+  entryCollection(limit: Int = 100, locale: String, order: [EntryOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: EntryFilter): EntryCollection
+  pageLanding(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): PageLanding
+  pageLandingCollection(limit: Int = 100, locale: String, order: [PageLandingOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: PageLandingFilter): PageLandingCollection
+  product(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Product
+  productCollection(limit: Int = 100, locale: String, order: [ProductOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: ProductFilter): ProductCollection
+}
+
+interface ResourceLink {
+  sys: ResourceSys!
+}
+
+type ResourceSys {
+  linkType: String!
+  urn: String!
+}
+
+type Sys {
+  environmentId: String!
+  firstPublishedAt: DateTime
+  id: String!
+
+  """The locale that was requested."""
+  locale: String
+  publishedAt: DateTime
+  publishedVersion: Int
+  spaceId: String!
+}
+
+input SysFilter {
+  firstPublishedAt: DateTime
+  firstPublishedAt_exists: Boolean
+  firstPublishedAt_gt: DateTime
+  firstPublishedAt_gte: DateTime
+  firstPublishedAt_in: [DateTime]
+  firstPublishedAt_lt: DateTime
+  firstPublishedAt_lte: DateTime
+  firstPublishedAt_not: DateTime
+  firstPublishedAt_not_in: [DateTime]
+  id: String
+  id_contains: String
+  id_exists: Boolean
+  id_in: [String]
+  id_not: String
+  id_not_contains: String
+  id_not_in: [String]
+  publishedAt: DateTime
+  publishedAt_exists: Boolean
+  publishedAt_gt: DateTime
+  publishedAt_gte: DateTime
+  publishedAt_in: [DateTime]
+  publishedAt_lt: DateTime
+  publishedAt_lte: DateTime
+  publishedAt_not: DateTime
+  publishedAt_not_in: [DateTime]
+  publishedVersion: Float
+  publishedVersion_exists: Boolean
+  publishedVersion_gt: Float
+  publishedVersion_gte: Float
+  publishedVersion_in: [Float]
+  publishedVersion_lt: Float
+  publishedVersion_lte: Float
+  publishedVersion_not: Float
+  publishedVersion_not_in: [Float]
+}
+
+"""
+Represents a taxonomy concept entity for finding and organizing content easily.
+        Find out more here: https://www.contentful.com/developers/docs/references/content-delivery-api/#/reference/content-concepts
+"""
+type TaxonomyConcept {
+  id: String
+}
+
+input TimelineFilterInput {
+  """Preview content starting from a given release date"""
+  release_lte: String
+
+  """Preview content starting from a given timestamp"""
+  timestamp_lte: DateTime
+}
+
+interface _Node {
+  _id: ID!
+}
+
+input cfProductNestedFilter {
+  AND: [cfProductNestedFilter]
+  OR: [cfProductNestedFilter]
+  contentfulMetadata: ContentfulMetadataFilter
+  coverImage_exists: Boolean
+  detailImagesCollection_exists: Boolean
+  internalName: String
+  internalName_contains: String
+  internalName_exists: Boolean
+  internalName_in: [String]
+  internalName_not: String
+  internalName_not_contains: String
+  internalName_not_in: [String]
+  isSellable: Boolean
+  isSellable_exists: Boolean
+  isSellable_not: Boolean
+  price: Float
+  price_exists: Boolean
+  price_gt: Float
+  price_gte: Float
+  price_in: [Float]
+  price_lt: Float
+  price_lte: Float
+  price_not: Float
+  price_not_in: [Float]
+  subTitle: String
+  subTitle_contains: String
+  subTitle_exists: Boolean
+  subTitle_in: [String]
+  subTitle_not: String
+  subTitle_not_contains: String
+  subTitle_not_in: [String]
+  sys: SysFilter
+  title: String
+  title_contains: String
+  title_exists: Boolean
+  title_in: [String]
+  title_not: String
+  title_not_contains: String
+  title_not_in: [String]
+}
