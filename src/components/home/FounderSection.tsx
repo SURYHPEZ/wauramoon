@@ -66,7 +66,7 @@ export const FounderSection = ({ landingPage }: FounderSectionProps) => {
 
             <Box mb={6}>
               <Text fontSize="5xl" color="#D4C4B5" lineHeight="none" fontFamily="'Noto Serif TC', 'Noto Serif SC', serif">
-                "
+                &quot;
               </Text>
             </Box>
 
